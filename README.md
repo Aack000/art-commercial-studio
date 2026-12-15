@@ -58,4 +58,4 @@ python scripts/benchmark_local_qwen.py --check-only
 
 ## 当前状态
 
-项目处于早期工程搭建阶段：已完成仓库骨架、本机推理环境搭建与首轮本地硬件压测（EXP-01，结果见 [docs/benchmark-log.md](./docs/benchmark-log.md)），尚未进入正式业务编码。首轮压测显示纯 Python `diffusers + nunchaku` 方案在本机 16GB 内存下可出图但耗时过长，正结合压测数据评估 ComfyUI Headless 或“轻量本地 + 云端 API”混合路线（见 ADR-002）。
+项目处于早期工程搭建阶段：已完成仓库骨架、本机推理环境搭建与本地硬件压测（EXP-01/02/03，结果见 [docs/benchmark-log.md](./docs/benchmark-log.md)），尚未进入正式业务编码。实测表明纯 Python `diffusers + nunchaku` 与路线 B（ComfyUI Headless + Qwen-Image GGUF）在本机（RTX 4060 8GB + 16GB RAM）均能出图且画质可用，但 Qwen-Image 级 20B 模型单张耗时 4~7 分钟，均超 90 秒交互红线；当前倾向 **端云分工（本地轻量模型快速出图 + 云端 DashScope 负责重型编辑与审核）**，同时保留 ComfyUI 作为异步高质量本地生成的可选增强，待云端实测后定稿（见 ADR-002）。
