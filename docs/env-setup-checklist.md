@@ -99,8 +99,10 @@ pip install "..\runtime\wheels\nunchaku-1.2.1+cu12.8torch2.10-cp311-cp311-win_am
 
 ## 第 4 步：安装 Diffusers 推理依赖 & 后端基础依赖（官方源）
 
+> ⚠️ **版本锁定**：Nunchaku `1.2.1` 的 `QwenEmbedRope` 调用签名与 `diffusers >= 0.37` 不兼容（会报 `forward() got multiple values for argument 'device'`），请显式安装 **`diffusers==0.36.0`**。
+
 ```powershell
-pip install diffusers transformers accelerate safetensors sentencepiece protobuf huggingface_hub
+pip install "diffusers==0.36.0" transformers accelerate safetensors sentencepiece protobuf huggingface_hub
 pip install -r backend\requirements.txt
 ```
 

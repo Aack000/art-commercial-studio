@@ -155,6 +155,8 @@ def run_benchmark(args: argparse.Namespace) -> int:
     transformer.set_offload(True, use_pin_memory=False, num_blocks_on_gpu=args.blocks_on_gpu)
     pipe._exclude_from_cpu_offload.append("transformer")
     pipe.enable_sequential_cpu_offload()
+    # 8GB 显存下 Qwen-Image VAE 全图解码峰值显存较高，开启分块解码防 OOM
+    pipe.enable_vae_tiling()
 
     load_seconds = time.perf_counter() - t_load_start
     print(f"模型加载完成，耗时: {load_seconds:.2f} 秒")

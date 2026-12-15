@@ -51,11 +51,11 @@ cp .env.example .env
 # 2. 本地推理环境自检（依赖安装见 docs/env-setup-checklist.md）
 python scripts/benchmark_local_qwen.py --check-only
 
-# 3. 启动后端（依赖安装完成后）
-pip install -r backend/requirements.txt
-uvicorn app.main:app --reload --app-dir backend
+# 3. 后端接口与入口实现后，安装后端依赖并启动
+# pip install -r backend/requirements.txt
+# uvicorn app.main:app --reload --app-dir backend
 ```
 
 ## 当前状态
 
-项目处于早期工程搭建阶段：已完成仓库骨架与架构决策记录，正在本地推理环境搭建与硬件可行性压测，尚未进入正式业务编码。本地推理引擎路线将在压测数据完成后最终确定（见 ADR-002）。
+项目处于早期工程搭建阶段：已完成仓库骨架、本机推理环境搭建与首轮本地硬件压测（EXP-01，结果见 [docs/benchmark-log.md](./docs/benchmark-log.md)），尚未进入正式业务编码。首轮压测显示纯 Python `diffusers + nunchaku` 方案在本机 16GB 内存下可出图但耗时过长，正结合压测数据评估 ComfyUI Headless 或“轻量本地 + 云端 API”混合路线（见 ADR-002）。
