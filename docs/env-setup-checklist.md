@@ -1,5 +1,7 @@
 # 本地环境搭建与模型下载清单（Phase 0 实测用）
 
+> **最终选型更新（2026-12-15）**：本地主引擎已确定为 **ComfyUI Headless + Qwen-Image-2.1（7B）**，实测 46~48 秒/张通过 90s 红线（见 `docs/benchmark-log.md` EXP-05/06）。下方第 3~6 步关于 Qwen-Image 1.0（20B）与 Nunchaku 的内容仅作历史记录，不再作为本地主路线。当前 2.1 最小组合与启动方式见文末「最终本地路线」一节。
+
 > **目的**：完成本地推理环境安装与模型下载，避免占用 C 盘空间；全部优先使用**官方源**，并强制将模型下载到工作区的 `runtime\models` 目录。
 > **已检测本机基线**：Git `2.50.0`（OK）、Node `v24.11.1`（OK）、Python `3.11.5`（位于 `D:\Python\python.exe`，OK）、RTX 4060 Laptop 8GB / Driver `621.47`（OK）。
 
@@ -147,3 +149,31 @@ python scripts\benchmark_local_qwen.py --transformer-path "<填入_svdq-int4_权
 ```
 
 跑完后把终端打印的 **Benchmark Summary** 记录到 `docs/benchmark-log.md`，据此拍板最终采用 **纯 Python 引擎** 还是 **ComfyUI Headless**。
+
+---
+
+## 最终本地路线：ComfyUI Headless + Qwen-Image-2.1（2026-12-15 实测通过）
+
+### 环境与启动（已部署在 `runtime\ComfyUI\`，复用 `runtime\.venv`）
+- 依赖：`ComfyUI v0.49.0` + 项目 venv 内 `torch 2.10.0+cu128`、`torchvision`、ComfyUI 运行时依赖（`torchsde`、`aiohttp`、`yarl`、`scipy`、`alembic`、`av`、`comfy-aimdo==0.6.2`、`comfy-kitchen==0.2.44`、`simpleeval`、`blake3`、`kornia`、`spandrel`、`PyOpenGL`、`comfy-angle`、`gguf` 等）以及 **`comfyui-frontend-package==1.61.21`**（缺它服务拒绝启动；`comfyui-workflow-templates` 新版要求 Python 3.12，headless 不需要，已跳过）。
+- 自定义节点：`runtime\ComfyUI\custom_nodes\ComfyUI-GGUF`。
+
+```powershell
+cd runtime\ComfyUI
+..\.venv\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch --disable-pinned-memory
+```
+
+### 模型文件（ModelScope 下载，SHA-256 已校验）
+| 用途 | 文件 | 放置目录 | 大小 |
+| :--- | :--- | :--- | :--- |
+| 主模型（7B DiT，GGUF） | `qwen_image_2.1_Q4_K_M.gguf` | `models\unet\` | 4.19 GB |
+| 文本编码器（Qwen3-VL-8B w4a8） | `qwen3vl_8b_w4a8.safetensors` | `models\text_encoders\` | 6.31 GB |
+| VAE | `qwen_image_2.1_vae_bf16.safetensors` | `models\vae\` | 0.68 GB |
+| 8 步 Turbo LoRA | `p_q_image_2.1_8_steps_v0.1_comfyui_bf16.safetensors` | `models\loras\` | 0.34 GB |
+
+来源：主模型 `Abiray/Qwen-Image-2.1-GGUF`；文本编码器 / VAE / LoRA 为 `Comfy-Org/Qwen-Image-2.1`（`text_encoders/`、`vae/`、`loras/`）。
+
+### 工作流与实测结果
+- 节点：`UnetLoaderGGUF`（主模型，自动识别为 `qwen_image21`）→ `LoraLoaderModelOnly`（Turbo LoRA）→ `KSampler`（**8 步 / cfg=1.0 / euler + simple**）；`CLIPLoader`（**必须原生 CLIPLoader，type=`qwen_image`**，不能用 CLIPLoaderGGUF 加载 w4a8）→ `TextEncodeQwenImage21`（prompt / negative_prompt / vae / resolution=768 或 1024；编辑模式通过 `images.image_1` 连 `LoadImage`）→ `VAEDecode` → `SaveImage`。
+- 实测：768 文生图 **46.50s**、1024 文生图 **48.2s**、768 指令编辑 **45.55s**；GPU 峰值 **6768 MiB**、系统内存峰值 **14.64 GB**。
+- 复现脚本：`scripts\benchmark_comfyui_qwen21.py`（文生图）、`scripts\benchmark_comfyui_qwen21_edit.py`（指令编辑，需先把输入图放入 `runtime\ComfyUI\input\`）。

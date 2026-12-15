@@ -17,8 +17,8 @@
 | 前端 | Vue 3 + Vite + TypeScript + Pinia + Konva/Fabric.js |
 | 后端 | Python FastAPI + SQLAlchemy 2.0 (Async) + Pydantic v2 |
 | 数据库 | SQLite (aiosqlite)，可通过 `.env` 切换 MySQL |
-| 本地推理 | Diffusers + Nunchaku (INT4 SVDQ / Lightning) 或 ComfyUI Headless（待压测后定案） |
-| 云端推理 | 阿里云百炼 DashScope（Qwen-Image / Qwen-Image-Edit / Qwen-VL） |
+| 本地推理 | ComfyUI Headless + **Qwen-Image-2.1**（GGUF Q4_K_M + Qwen3-VL-8B w4a8 + VAE + 8步 Turbo LoRA） |
+| 云端推理 | 阿里云百炼 DashScope（Qwen-Image / Qwen-Image-Edit / Qwen-VL，可选增强） |
 
 ## 仓库目录结构
 
@@ -58,4 +58,6 @@ python scripts/benchmark_local_qwen.py --check-only
 
 ## 当前状态
 
-项目处于早期工程搭建阶段：已完成仓库骨架、本机推理环境搭建与本地硬件压测（EXP-01/02/03，结果见 [docs/benchmark-log.md](./docs/benchmark-log.md)），尚未进入正式业务编码。实测表明纯 Python `diffusers + nunchaku` 与路线 B（ComfyUI Headless + Qwen-Image GGUF）在本机（RTX 4060 8GB + 16GB RAM）均能出图且画质可用，但 Qwen-Image 级 20B 模型单张耗时 4~7 分钟，均超 90 秒交互红线；当前倾向 **端云分工（本地轻量模型快速出图 + 云端 DashScope 负责重型编辑与审核）**，同时保留 ComfyUI 作为异步高质量本地生成的可选增强，待云端实测后定稿（见 ADR-002）。
+项目处于早期工程搭建阶段：已完成仓库骨架、本机推理环境搭建与本地硬件压测，尚未进入正式业务编码。
+
+**本地主力引擎已实测确认**：`ComfyUI Headless + Qwen-Image-2.1（7B）+ 8步 Turbo LoRA` 在本机（RTX 4060 Laptop 8GB + 16GB RAM）通过 90 秒红线——768×768 文生图端到端约 **46.5s**、1024×1024 约 **48s**，指令编辑约 **45.6s**，GPU 峰值约 **6.6GB**，画质优秀。早期 Qwen-Image 1.0（20B）方案因 16GB 内存下耗时 4~7 分钟已淘汰（历史数据保留在 [docs/benchmark-log.md](./docs/benchmark-log.md) 的 EXP-01~03）。
