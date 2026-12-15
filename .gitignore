@@ -1,0 +1,51 @@
+# ===== Environment & Secrets =====
+.env
+.env.local
+.env.*.local
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ===== Node / Vue / Vite =====
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ===== Database & Local Storage =====
+*.db
+*.sqlite
+*.sqlite3
+storage/
+uploads/
+outputs/
+logs/
+*.log
+
+# ===== AI Model Weights (严禁提交到 Git!) =====
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.whl
+/models/
+/checkpoints/
+
+# ===== OS & IDE =====
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
