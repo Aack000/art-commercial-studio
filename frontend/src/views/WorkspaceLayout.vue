@@ -133,7 +133,7 @@ function handleLogout() {
       <div class="header-left">
         <RouterLink to="/" class="brand-compact" title="返回门户主页">
           <span class="brand-badge"><Brush :size="15" /></span>
-          <span class="brand-title serif">画稿精修台</span>
+          <span class="brand-title display-title">画稿精修台</span>
         </RouterLink>
         <span class="sep">/</span>
         <span class="current-title">{{ currentHeaderTitle }}</span>

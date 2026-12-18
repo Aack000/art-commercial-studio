@@ -20,7 +20,7 @@ import ThemeToggle from '@/components/ThemeToggle.vue'
     <main class="login-center">
       <div class="login-intro">
         <span class="badge brand mono">账号认证 · /login</span>
-        <h1 class="serif">插画作品精修系统</h1>
+        <h1 class="display-title">插画作品精修系统</h1>
         <p>基于多模态大模型与端云协同架构 · 统一昼夜主题与三层角色通行</p>
       </div>
       <div class="login-box">

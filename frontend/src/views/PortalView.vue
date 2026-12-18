@@ -95,7 +95,7 @@ function handleLaunch() {
 
 <template>
   <div class="portal-root">
-    <AlpineGisBackground variant="portal" />
+    <AlpineGisBackground variant="portal" scroll-fade />
 
     <!-- 顶格无边界融入雪山背景 -> 下拉丝滑变形为居中大圆角悬浮磨砂条 -->
     <header class="morph-header" :class="{ scrolled: isScrolled }">
@@ -103,7 +103,7 @@ function handleLaunch() {
         <span class="brand-mark">
           <Brush :size="16" />
         </span>
-        <span class="brand-name serif">画稿精修台</span>
+        <span class="brand-name display-title">画稿精修台</span>
       </RouterLink>
 
       <div class="header-right">
@@ -136,7 +136,7 @@ function handleLaunch() {
           <span class="notice-text">基于多模态大模型与端云协同的插画作品精修系统</span>
         </div>
 
-        <h1 class="hero-title serif">从线稿到交付，一站式插画精修</h1>
+        <h1 class="hero-title display-title">从线稿到交付，一站式插画精修</h1>
         <p class="hero-subtitle">
           本地 Qwen-Image-2.1 负责高速生图与指令精修 · 云端多模态模型协同审核与人工复审闭环
         </p>
@@ -177,13 +177,13 @@ function handleLaunch() {
 
         <!-- 简洁入口胶囊 -->
         <div class="entry-capsules">
-          <button class="capsule-btn glass-panel" @click="selectedTag = 'pipeline'; handleLaunch()">
+          <button class="capsule-btn" @click="selectedTag = 'pipeline'; handleLaunch()">
             <Workflow :size="15" />
             <span>开始一条龙精修流程</span>
           </button>
           <RouterLink
             :to="auth.isAuthenticated ? '/app/studio?mode=t2i' : '/login'"
-            class="capsule-btn glass-panel"
+            class="capsule-btn"
           >
             <LogIn :size="15" />
             <span>{{ auth.isAuthenticated ? '打开独立精修工作台' : '前往账号登录与注册' }}</span>
@@ -194,7 +194,7 @@ function handleLaunch() {
       <!-- 下拉展示区：标准化 3D 动态磨砂卡片 -->
       <section id="features" class="features-section">
         <div class="sec-header">
-          <h2 class="serif">系统架构与核心功能模块</h2>
+          <h2 class="display-title">系统架构与核心功能模块</h2>
           <p>
             面向插画创作与精修交付的端云协同全栈平台，涵盖多模态生成、局部精修、云端审核建议、人工复审与三层权限治理。
           </p>
@@ -267,11 +267,7 @@ function handleLaunch() {
   max-width: 880px;
   width: calc(100% - 32px);
   padding: 9px 20px;
-  background-color: var(--glass-pill);
-  background-image: linear-gradient(135deg, var(--glass-strong-hi), var(--glass-strong-lo)), var(--bg-frost-url);
-  background-size: cover;
-  background-position: center bottom;
-  background-attachment: fixed;
+  background: var(--glass-hover);
   border-color: var(--border-glass);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-float);
@@ -365,8 +361,8 @@ function handleLaunch() {
 
 .hero-title {
   font-size: var(--text-hero);
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   line-height: 1.24;
   margin-bottom: 14px;
   color: var(--text-primary);
@@ -486,10 +482,13 @@ function handleLaunch() {
   gap: 8px;
   padding: 11px 22px;
   border-radius: var(--radius-pill);
+  border: 1px solid var(--border-glass);
+  background: var(--glass-pill);
+  box-shadow: var(--shadow-soft);
   font-size: 14.5px;
   font-weight: 500;
   color: var(--text-primary);
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
 .capsule-btn:hover {
@@ -565,6 +564,7 @@ function handleLaunch() {
 .footer-inner {
   padding: 16px 24px;
   border-radius: var(--radius-pill);
+  background: var(--glass-hover);
   display: flex;
   align-items: center;
   justify-content: space-between;

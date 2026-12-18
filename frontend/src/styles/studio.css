@@ -101,9 +101,9 @@
 }
 
 :root {
-  /* SIL OFL 1.1 免费商用开源字体：思源黑体（正文/控件）+ 思源宋体（主标题/展示标题） */
+  /* SIL OFL 1.1 免费商用现代无衬线字体：思源黑体（400/500/600/700，统一现代 AI 视觉语言） */
   --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
-  --font-serif: 'Noto Serif SC', 'Noto Sans SC', Georgia, serif;
+  --font-display: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
 
   --text-hero: clamp(34px, 4.1vw, 52px);
@@ -144,8 +144,9 @@ body,
 }
 
 h1,
-.serif {
-  font-family: var(--font-serif);
+.display-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
 }
 
 button,
