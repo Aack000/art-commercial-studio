@@ -1,0 +1,434 @@
+/* =========================================================================
+   插画作品精修系统 · 统一视觉规范系统
+   4K Alpine GIS Data Art × 零卡顿预烘焙光学磨砂（0ms 实时模糊开销 · 免费商用思源字体）
+   字体许可：Noto Sans SC / Noto Serif SC（SIL Open Font License 1.1，100% 免费商用）
+   ========================================================================= */
+
+:root,
+[data-theme='day'] {
+  --bg-page: #eaf2fb;
+  --bg-sharp-url: url('/bg/bg_portal_day_v2.webp');
+  --bg-frost-url: url('/bg/bg_portal_day_v2_frost.webp');
+
+  /* 清透高透明光学磨砂渐变覆盖（叠加在像素对齐的预烘焙磨砂底图之上） */
+  --glass-tint-hi: rgba(255, 255, 255, 0.50);
+  --glass-tint-lo: rgba(255, 255, 255, 0.34);
+  --glass-strong-hi: rgba(255, 255, 255, 0.66);
+  --glass-strong-lo: rgba(255, 255, 255, 0.52);
+  --glass-card-hi: rgba(255, 255, 255, 0.58);
+  --glass-card-lo: rgba(255, 255, 255, 0.42);
+
+  --glass-base: rgba(255, 255, 255, 0.46);
+  --glass-strong: rgba(255, 255, 255, 0.62);
+  --glass-subtle: rgba(255, 255, 255, 0.36);
+  --glass-pill: rgba(255, 255, 255, 0.60);
+  --glass-hover: rgba(255, 255, 255, 0.80);
+  --glass-input: rgba(255, 255, 255, 0.72);
+
+  --border-glass: rgba(255, 255, 255, 0.78);
+  --border-hair: rgba(30, 58, 138, 0.14);
+  --border-strong: rgba(30, 58, 138, 0.26);
+
+  --text-primary: #0f172a;
+  --text-secondary: #243247;
+  --text-muted: #4a5d78;
+  --text-inverse: #ffffff;
+
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --brand-soft: rgba(37, 99, 235, 0.12);
+  --brand-ring: rgba(37, 99, 235, 0.34);
+
+  --ok: #047857;
+  --ok-soft: rgba(5, 150, 105, 0.13);
+  --warn: #b45309;
+  --warn-soft: rgba(217, 119, 6, 0.13);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.13);
+  --info: #0369a1;
+  --info-soft: rgba(2, 132, 199, 0.13);
+
+  --card-sheen: rgba(255, 255, 255, 0.56);
+  --shadow-soft: inset 0 1px 0 rgba(255, 255, 255, 0.76), 0 8px 26px rgba(15, 23, 42, 0.08);
+  --shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.86), 0 14px 36px rgba(30, 58, 138, 0.14);
+}
+
+[data-theme='night'] {
+  --bg-page: #091120;
+  --bg-sharp-url: url('/bg/bg_portal_night_v2.webp');
+  --bg-frost-url: url('/bg/bg_portal_night_v2_frost.webp');
+
+  --glass-tint-hi: rgba(13, 22, 40, 0.50);
+  --glass-tint-lo: rgba(13, 22, 40, 0.36);
+  --glass-strong-hi: rgba(13, 22, 40, 0.66);
+  --glass-strong-lo: rgba(13, 22, 40, 0.52);
+  --glass-card-hi: rgba(15, 26, 48, 0.62);
+  --glass-card-lo: rgba(12, 21, 40, 0.46);
+
+  --glass-base: rgba(13, 22, 40, 0.48);
+  --glass-strong: rgba(13, 22, 40, 0.64);
+  --glass-subtle: rgba(16, 28, 50, 0.38);
+  --glass-pill: rgba(13, 22, 40, 0.60);
+  --glass-hover: rgba(26, 40, 68, 0.78);
+  --glass-input: rgba(15, 26, 46, 0.70);
+
+  --border-glass: rgba(186, 224, 255, 0.22);
+  --border-hair: rgba(148, 197, 255, 0.18);
+  --border-strong: rgba(148, 197, 255, 0.32);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #d5e0ee;
+  --text-muted: #9eb0c8;
+  --text-inverse: #0f172a;
+
+  --brand: #3b82f6;
+  --brand-hover: #60a5fa;
+  --brand-soft: rgba(59, 130, 246, 0.20);
+  --brand-ring: rgba(96, 165, 250, 0.40);
+
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.17);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.17);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.17);
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.17);
+
+  --card-sheen: rgba(186, 230, 253, 0.14);
+  --shadow-soft: inset 0 1px 0 rgba(186, 230, 255, 0.14), 0 10px 28px rgba(2, 6, 23, 0.42);
+  --shadow-float: inset 0 1px 0 rgba(186, 230, 255, 0.18), 0 16px 40px rgba(2, 6, 23, 0.56);
+}
+
+:root {
+  /* SIL OFL 1.1 免费商用开源字体：思源黑体（正文/控件）+ 思源宋体（主标题/展示标题） */
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Noto Sans SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --text-hero: clamp(34px, 4.1vw, 52px);
+  --text-h1: 25px;
+  --text-h2: 20px;
+  --text-h3: 17px;
+  --text-body: 15px;
+  --text-sub: 14px;
+  --text-caption: 13px;
+
+  --radius-pill: 999px;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100%;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+.serif {
+  font-family: var(--font-serif);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 防止纵向滚动 flex 容器把顶部条、步骤条等子块压缩裁切 */
+.page-scroll > *,
+.page-wrap > *,
+.pipeline-page > * {
+  flex-shrink: 0;
+}
+
+/* =========================================================================
+   零卡顿预烘焙光学磨砂玻璃容器：
+   用像素对齐的固定预烘焙磨砂底图 (--bg-frost-url) 替代实时 backdrop-filter: blur()
+   视觉上是真实的毛玻璃透出雪山轮廓，同时 GPU 实时模糊开销为 0ms，滚轮与点击零延迟！
+   ========================================================================= */
+.glass-panel {
+  background-color: var(--glass-base);
+  background-image: linear-gradient(135deg, var(--glass-tint-hi), var(--glass-tint-lo)), var(--bg-frost-url);
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-lg);
+}
+
+.glass-strong {
+  background-color: var(--glass-strong);
+  background-image: linear-gradient(135deg, var(--glass-strong-hi), var(--glass-strong-lo)), var(--bg-frost-url);
+  background-size: cover;
+  background-position: center bottom;
+  background-attachment: fixed;
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-soft);
+  border-radius: var(--radius-lg);
+}
+
+/* 标准化标签胶囊 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border-hair);
+  background: var(--glass-subtle);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.badge.brand {
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-color: var(--brand-ring);
+}
+
+.badge.ok {
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-color: transparent;
+}
+
+.badge.warn {
+  color: var(--warn);
+  background: var(--warn-soft);
+  border-color: transparent;
+}
+
+.badge.danger {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: transparent;
+}
+
+.badge.info {
+  color: var(--info);
+  background: var(--info-soft);
+  border-color: transparent;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* 标准化按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border-hair);
+  background: var(--glass-strong);
+  color: var(--text-primary);
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--glass-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.24);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #fff;
+}
+
+.btn-pill {
+  border-radius: var(--radius-pill);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--glass-subtle);
+  border-color: transparent;
+  color: var(--text-primary);
+  transform: none;
+}
+
+.btn-ok {
+  background: var(--ok-soft);
+  border-color: transparent;
+  color: var(--ok);
+}
+
+.btn-ok:hover:not(:disabled) {
+  background: var(--ok);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--danger-soft);
+  border-color: transparent;
+  color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* 标准化表单控件 */
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  background: var(--glass-input);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 14.5px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-soft);
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.65;
+}
+
+.section-caption {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+/* 统一表格规范 */
+.std-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.std-table th,
+.std-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border-hair);
+  text-align: left;
+  font-size: 14px;
+}
+
+.std-table th {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.std-table tbody tr:hover {
+  background: var(--glass-subtle);
+}
+
+/* 全局 Toast 悬浮提示（无实时 backdrop-filter） */
+.toast-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 26px;
+  z-index: 500;
+  background: var(--glass-hover);
+  color: var(--text-primary);
+  border: 1px solid var(--brand-ring);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-float);
+  max-width: 460px;
+}

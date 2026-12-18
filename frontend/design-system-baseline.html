@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设计基准规范页 · 插画作品精修系统 UI Baseline</title>
+    <link rel="stylesheet" href="./node_modules/@fontsource/noto-sans-sc/400.css" />
+    <link rel="stylesheet" href="./node_modules/@fontsource/noto-sans-sc/500.css" />
+    <link rel="stylesheet" href="./node_modules/@fontsource/noto-sans-sc/700.css" />
+    <link rel="stylesheet" href="./node_modules/@fontsource/noto-serif-sc/700.css" />
+    <style>
+      :root,
+      [data-theme='day'] {
+        --bg-page: #eaf2fb;
+        --bg-sharp: url('./public/bg/bg_portal_day_v2.webp');
+        --bg-frost: url('./public/bg/bg_portal_day_v2_frost.webp');
+        --glass-hi: rgba(255, 255, 255, 0.50);
+        --glass-lo: rgba(255, 255, 255, 0.34);
+        --glass-strong-hi: rgba(255, 255, 255, 0.66);
+        --glass-strong-lo: rgba(255, 255, 255, 0.52);
+        --border-glass: rgba(255, 255, 255, 0.78);
+        --border-hair: rgba(30, 58, 138, 0.14);
+        --text-primary: #0f172a;
+        --text-secondary: #243247;
+        --text-muted: #4a5d78;
+        --brand: #2563eb;
+        --ok: #047857;
+        --warn: #b45309;
+        --danger: #dc2626;
+        --shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76), 0 8px 26px rgba(15, 23, 42, 0.08);
+      }
+
+      [data-theme='day'][data-gis='v1'] {
+        --bg-sharp: url('./public/bg/bg_portal_day_v1.webp');
+        --bg-frost: url('./public/bg/bg_portal_day_v1_frost.webp');
+      }
+
+      [data-theme='night'] {
+        --bg-page: #091120;
+        --bg-sharp: url('./public/bg/bg_portal_night_v2.webp');
+        --bg-frost: url('./public/bg/bg_portal_night_v2_frost.webp');
+        --glass-hi: rgba(13, 22, 40, 0.50);
+        --glass-lo: rgba(13, 22, 40, 0.36);
+        --glass-strong-hi: rgba(13, 22, 40, 0.66);
+        --glass-strong-lo: rgba(13, 22, 40, 0.52);
+        --border-glass: rgba(186, 224, 255, 0.22);
+        --border-hair: rgba(148, 197, 255, 0.18);
+        --text-primary: #f1f5f9;
+        --text-secondary: #d5e0ee;
+        --text-muted: #9eb0c8;
+        --brand: #3b82f6;
+        --ok: #34d399;
+        --warn: #fbbf24;
+        --danger: #f87171;
+        --shadow: inset 0 1px 0 rgba(186, 230, 255, 0.14), 0 12px 32px rgba(2, 6, 23, 0.48);
+      }
+
+      [data-theme='night'][data-gis='v1'] {
+        --bg-sharp: url('./public/bg/bg_portal_night_v1.webp');
+        --bg-frost: url('./public/bg/bg_portal_night_v1_frost.webp');
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text-primary);
+        background: var(--bg-page);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+      .serif, h1 { font-family: 'Noto Serif SC', 'Noto Sans SC', Georgia, serif; }
+      .bg-single {
+        position: fixed; inset: 0; z-index: 0; pointer-events: none;
+        background-image: var(--bg-sharp);
+        background-size: cover; background-position: center bottom;
+      }
+
+      .morph-header {
+        position: fixed; top: 0; left: 0; right: 0; margin: 0 auto;
+        width: 100%; max-width: 100%; z-index: 40;
+        padding: 18px 36px;
+        display: flex; align-items: center; justify-content: space-between;
+        transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .morph-header.scrolled {
+        top: 14px; max-width: 880px; width: calc(100% - 32px);
+        padding: 10px 22px;
+        background-image: linear-gradient(135deg, var(--glass-strong-hi), var(--glass-strong-lo)), var(--bg-frost);
+        background-size: cover; background-position: center bottom; background-attachment: fixed;
+        border: 1px solid var(--border-glass);
+        border-radius: 999px;
+        box-shadow: var(--shadow);
+      }
+
+      .main {
+        position: relative; z-index: 2;
+        max-width: 1120px; margin: 0 auto;
+        padding: 112px 24px 80px;
+        display: flex; flex-direction: column; gap: 36px;
+      }
+      .glass {
+        background-image: linear-gradient(135deg, var(--glass-hi), var(--glass-lo)), var(--bg-frost);
+        background-size: cover; background-position: center bottom; background-attachment: fixed;
+        border: 1px solid var(--border-glass);
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+      }
+      .hero-box {
+        border-radius: 28px;
+        padding: 26px 28px 20px;
+        min-height: 186px;
+        background-image: linear-gradient(135deg, var(--glass-strong-hi), var(--glass-strong-lo)), var(--bg-frost);
+        background-size: cover; background-position: center bottom; background-attachment: fixed;
+        display: flex; flex-direction: column; justify-content: space-between;
+      }
+      .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 9px 18px; border-radius: 12px; font-size: 14px; font-weight: 500;
+        border: 1px solid var(--border-hair); background: var(--glass-strong-hi); color: var(--text-primary); cursor: pointer;
+      }
+      .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+      .btn-pill { border-radius: 999px; }
+      .mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+      .type-row {
+        display: grid; grid-template-columns: 160px 180px 1fr; align-items: baseline;
+        gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border-hair);
+      }
+      .tilt-card {
+        background: linear-gradient(135deg, var(--glass-strong-hi), var(--glass-lo));
+        border: 1px solid var(--border-glass);
+        border-radius: 18px; padding: 24px;
+        box-shadow: var(--shadow); transition: transform 0.2s ease;
+      }
+      .swatch-row { display: flex; flex-wrap: wrap; gap: 14px; }
+      .swatch {
+        display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+        border-radius: 12px; border: 1px solid var(--border-glass); background: var(--glass-strong-hi);
+      }
+      .dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.1); }
+    </style>
+  </head>
+  <body>
+    <div class="bg-single"></div>
+
+    <header id="hdr" class="morph-header">
+      <div class="serif" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;">
+        <span>画稿精修台 · 前端设计基准页</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="gisBtn" class="btn btn-pill">GIS 图层：V2.6 山脊流线</button>
+        <button id="toggleBtn" class="btn btn-pill">切换昼 / 夜主题</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section style="text-align:center;padding:24px 0 8px;">
+        <h1 class="serif" style="font-size:48px;font-weight:700;letter-spacing:0.05em;line-height:1.24;margin-bottom:14px;">
+          从线稿到交付，一站式插画精修
+        </h1>
+        <p style="font-size:16px;color:var(--text-secondary);max-width:680px;margin:0 auto 28px;">
+          4K 超清 RealESRGAN 雪山 GIS 底图 × 零卡顿预烘焙光学磨砂玻璃 × 免费商用思源宋体 / 思源黑体
+        </p>
+        <div class="glass hero-box" style="max-width:880px;margin:0 auto;text-align:left;">
+          <div style="font-size:16.5px;color:var(--text-muted);margin-bottom:20px;">
+            输入你的画稿需求或精修目标，例如：保留原线稿轮廓，按冰川蓝与暖米色板完成赛璐璐二分上色……
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span class="btn btn-pill" style="padding:7px 15px;font-size:13.5px;">一条龙精修流程</span>
+              <span class="btn btn-pill" style="padding:7px 15px;font-size:13.5px;">自然语言文生图</span>
+              <span class="btn btn-pill" style="padding:7px 15px;font-size:13.5px;">线稿上色与配色</span>
+              <span class="btn btn-pill" style="padding:7px 15px;font-size:13.5px;">角色直出三视图</span>
+            </div>
+            <button class="btn btn-primary btn-pill" style="padding:9px 22px;">开始精修 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass">
+        <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">01 · 免费商用思源字体与字号层级规范（SIL OFL 1.1）</h2>
+        <div class="type-row">
+          <span class="mono" style="color:var(--brand)">Hero Display</span>
+          <span class="mono" style="color:var(--text-muted)">Noto Serif SC 48px</span>
+          <span class="serif" style="font-size:36px;font-weight:700;">从线稿到交付，一站式插画精修</span>
+        </div>
+        <div class="type-row">
+          <span class="mono" style="color:var(--brand)">Page H1</span>
+          <span class="mono" style="color:var(--text-muted)">Noto Serif SC 25px</span>
+          <span class="serif" style="font-size:25px;font-weight:700;">一条龙插画精修流程工作台</span>
+        </div>
+        <div class="type-row">
+          <span class="mono" style="color:var(--brand)">Body Base</span>
+          <span class="mono" style="color:var(--text-muted)">Noto Sans SC 15px</span>
+          <span style="font-size:15px;">全站正文与表格采用思源黑体 15px / 行高 1.65，离线打包零外网依赖。</span>
+        </div>
+        <div class="type-row" style="border-bottom:none;">
+          <span class="mono" style="color:var(--brand)">Caption / Mono</span>
+          <span class="mono" style="color:var(--text-muted)">13px Floor / Mono</span>
+          <span class="mono" style="font-size:13px;color:var(--text-muted);">3840×2160 4K UHD · PRE-BAKED FROSTED GLASS · 0ms BLUR OVERHEAD</span>
+        </div>
+      </section>
+
+      <section class="glass">
+        <h2 style="font-size:20px;font-weight:600;margin-bottom:16px;">02 · 零延迟预烘焙磨砂玻璃与 3D 卡片规范</h2>
+        <div class="grid-3">
+          <div class="tilt-card">
+            <div class="mono" style="font-size:12.5px;color:var(--brand);margin-bottom:8px;">0ms BLUR COST</div>
+            <h3 style="font-size:17px;margin-bottom:8px;">预烘焙光学磨砂玻璃</h3>
+            <p style="font-size:14.5px;color:var(--text-secondary);">彻底移除高开销实时 backdrop-filter: blur()，通过像素对齐的预烘焙磨砂贴图呈现真毛玻璃质感，滚动与点击零延迟。</p>
+          </div>
+          <div class="tilt-card">
+            <div class="mono" style="font-size:12.5px;color:var(--brand);margin-bottom:8px;">3840×2160 4K UHD</div>
+            <h3 style="font-size:17px;margin-bottom:8px;">AI 超分单层 4K 雪山 GIS</h3>
+            <p style="font-size:14.5px;color:var(--text-secondary);">本机 RTX 4060 RealESRGAN 4x 超分并预合成 GIS 线条，全屏仅渲染 1 层图像，清晰度与帧率双赢。</p>
+          </div>
+          <div class="tilt-card">
+            <div class="mono" style="font-size:12.5px;color:var(--brand);margin-bottom:8px;">FLEX SAFE LAYOUT</div>
+            <h3 style="font-size:17px;margin-bottom:8px;">防压扁裁切滚动规范</h3>
+            <p style="font-size:14.5px;color:var(--text-secondary);">所有纵向滚动页子块统一锁定 flex-shrink: 0，步骤条、表格、预览图在任意窗口尺寸下均不重叠裁切。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="glass">
+        <h2 style="font-size:20px;font-weight:600;margin-bottom:14px;">03 · 色彩与语义规范</h2>
+        <div class="swatch-row">
+          <div class="swatch"><span class="dot" style="background:var(--brand)"></span><span>主冰川蓝 Brand</span></div>
+          <div class="swatch"><span class="dot" style="background:var(--ok)"></span><span>通过/在线 Success</span></div>
+          <div class="swatch"><span class="dot" style="background:var(--warn)"></span><span>预警/排队 Warning</span></div>
+          <div class="swatch"><span class="dot" style="background:var(--danger)"></span><span>驳回/停用 Danger</span></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const hdr = document.getElementById('hdr');
+      window.addEventListener('scroll', () => {
+        hdr.classList.toggle('scrolled', window.scrollY > 36);
+      }, { passive: true });
+
+      document.getElementById('gisBtn').addEventListener('click', (e) => {
+        const cur = document.documentElement.getAttribute('data-gis') || 'v2';
+        const next = cur === 'v2' ? 'v1' : 'v2';
+        document.documentElement.setAttribute('data-gis', next);
+        e.currentTarget.textContent = next === 'v2' ? 'GIS 图层：V2.6 山脊流线' : 'GIS 图层：V1 地形等高环';
+      });
+
+      document.getElementById('toggleBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', cur === 'night' ? 'day' : 'night');
+      });
+
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        let raf = null;
+        card.addEventListener('pointermove', (e) => {
+          if (raf) return;
+          raf = requestAnimationFrame(() => {
+            raf = null;
+            const r = card.getBoundingClientRect();
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 6.5;
+            const rx = (0.5 - (e.clientY - r.top) / r.height) * 6.5;
+            card.style.transform = `perspective(960px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate3d(0,-3px,0)`;
+          });
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+    </script>
+  </body>
+</html>

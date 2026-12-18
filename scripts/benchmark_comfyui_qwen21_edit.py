@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, json, time, urllib.request, urllib.error, uuid
+import argparse, json, random, time, urllib.request, urllib.error, uuid
 
 BASE = "http://127.0.0.1:8188"
 
@@ -14,10 +14,12 @@ def main():
     ap.add_argument("--width", type=int, default=768)
     ap.add_argument("--steps", type=int, default=8)
     ap.add_argument("--cfg", type=float, default=1.0)
-    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--seed", type=int, default=-1, help="随机种子（-1 表示自动生成新种子；编辑任务严禁复用原图种子，否则会产生过曝/油炸伪影）")
     ap.add_argument("--prefix", default="bench_qwen21_edit")
     ap.add_argument("--key-style", default="flat", choices=["flat", "nested"])
     a = ap.parse_args()
+    if a.seed < 0:
+        a.seed = random.SystemRandom().randint(1, 2**31 - 1)
 
     te_inputs = {"clip": ["2", 0], "prompt": a.prompt, "negative_prompt": "", "vae": ["3", 0], "resolution": a.width}
     if a.key_style == "flat":

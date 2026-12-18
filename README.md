@@ -18,7 +18,7 @@
 | 后端 | Python FastAPI + SQLAlchemy 2.0 (Async) + Pydantic v2 |
 | 数据库 | SQLite (aiosqlite)，可通过 `.env` 切换 MySQL |
 | 本地推理 | ComfyUI Headless + **Qwen-Image-2.1**（GGUF Q4_K_M + Qwen3-VL-8B w4a8 + VAE + 8步 Turbo LoRA） |
-| 云端推理 | 阿里云百炼 DashScope（Qwen-Image / Qwen-Image-Edit / Qwen-VL，可选增强） |
+| 云端 AI | 阿里云百炼（`qwen3.5-flash` / `qwen3.5-plus` / `qwen3-vl-plus` 负责画作审核与修改建议，可选云端编辑保底；通过 `BAILIAN_API_KEY` 环境变量读取） |
 
 ## 仓库目录结构
 
@@ -60,4 +60,4 @@ python scripts/benchmark_local_qwen.py --check-only
 
 项目处于早期工程搭建阶段：已完成仓库骨架、本机推理环境搭建与本地硬件压测，尚未进入正式业务编码。
 
-**本地主力引擎已实测确认**：`ComfyUI Headless + Qwen-Image-2.1（7B）+ 8步 Turbo LoRA` 在本机（RTX 4060 Laptop 8GB + 16GB RAM）通过 90 秒红线——768×768 文生图端到端约 **46.5s**、1024×1024 约 **48s**，指令编辑约 **45.6s**，GPU 峰值约 **6.6GB**，画质优秀。早期 Qwen-Image 1.0（20B）方案因 16GB 内存下耗时 4~7 分钟已淘汰（历史数据保留在 [docs/benchmark-log.md](./docs/benchmark-log.md) 的 EXP-01~03）。
+**本地主力引擎已实测确认**：`ComfyUI Headless + Qwen-Image-2.1（7B）+ 8步 Turbo LoRA` 在本机（RTX 4060 Laptop 8GB + 16GB RAM）通过 90 秒红线——768×768 文生图端到端约 **46.5s**、1024×1024 约 **48s**，指令编辑（新 Seed 修复同种子过曝后）约 **44.4s**，GPU 峰值约 **6.6GB**，画质达标。早期 Qwen-Image 1.0（20B）方案因 16GB 内存下耗时 4~7 分钟已淘汰（完整实测数据见 [docs/benchmark-log.md](./docs/benchmark-log.md)）。
